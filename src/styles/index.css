@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Manrope Variable', 'Inter Variable', system-ui, sans-serif;
+
+  --color-*: initial;
+  --color-white: #fff;
+  --color-ivory: #f8f6f1;
+  --color-ink: #1a2b2b;
+  --color-muted: #566564;
+  --color-line: #e6e2d9;
+  --color-sand: #eadfc8;
+  --color-lamp: #f8e6b8;
+  --color-edge: #7f8b89;
+  --color-primary: #114b4d;
+  --color-primary-deep: #0b3638;
+  --color-primary-soft: #e6efed;
+  --color-sage: #8fa898;
+  --color-sage-soft: #e8eee6;
+  --color-accent: #3fa7ad;
+  --color-accent-soft: #dcf0f0;
+  --color-success: #2b6447;
+  --color-success-soft: #e2efe6;
+  --color-warning: #85560a;
+  --color-warning-soft: #fbf0d8;
+  --color-danger: #a83c30;
+  --color-danger-soft: #fae8e4;
+
+  /* Slightly larger than usual, for older readers. */
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 1.18;
+  --text-4xl: 2.75rem;
+  --text-4xl--line-height: 1.1;
+  --text-5xl: 3.5rem;
+  --text-5xl--line-height: 1.06;
+  --text-6xl: 4.5rem;
+  --text-6xl--line-height: 1.02;
+
+  --tracking-tight: -0.014em;
+  --tracking-tighter: -0.032em;
+
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1rem;
+  --shadow-soft: 0 1px 2px rgb(26 43 43 / 0.04), 0 8px 24px rgb(26 43 43 / 0.05);
+  --shadow-float: 0 4px 12px rgb(26 43 43 / 0.08), 0 20px 48px rgb(26 43 43 / 0.14);
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  @keyframes shimmer { 50% { opacity: 0.45; } }
+}
+
+@layer base {
+  html { color-scheme: light; scroll-padding-top: 6rem; }
+  body { @apply overflow-x-clip bg-ivory font-sans text-base text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-semibold tracking-tight text-balance; }
+  p { @apply text-pretty; }
+  button, a, select, summary, [type='checkbox'] { @apply cursor-pointer; }
+  :disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  [tabindex='-1']:focus { outline: none; }
+  ::selection { @apply bg-accent-soft; }
+}
+@utility tabular { font-variant-numeric: tabular-nums; }
+@utility card { @apply rounded-xl border border-line bg-white; }
+@utility control { @apply block min-h-12 w-full rounded-md border border-edge bg-white px-3.5 py-2.5 text-base text-ink transition-colors placeholder:text-muted hover:border-primary aria-invalid:border-danger disabled:border-line disabled:bg-ivory disabled:text-muted;
+  &:is(select) { appearance: none; padding-right: calc(var(--spacing) * 11); background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23566564' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right calc(var(--spacing) * 3) center; text-overflow: ellipsis; }
+}
+@utility link { @apply font-medium text-primary underline decoration-sage underline-offset-4 transition-colors hover:decoration-primary; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

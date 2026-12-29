@@ -1,0 +1,7 @@
+node_modules/
+dist/
+data/
+.agylite/
+.taste-skill/
+.claude/
+.DS_Store
